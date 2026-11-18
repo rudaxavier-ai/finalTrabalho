@@ -1,0 +1,378 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Nunito+Sans:wght@400;600&display=swap");
+
+/* ---------- Cores e tema ---------- */
+:root,
+[data-tema="claro"] {
+  --fundo: #f4f7ee;
+  --superficie: #ffffff;
+  --texto: #1b2a22;
+  --texto-suave: #4a5d52;
+  --verde: #1f5c3f;
+  --verde-claro: #dcebd8;
+  --sol: #e3a72f;
+  --borda: #cbd9c6;
+  --foco: #1a6fd6;
+  --botao-fundo: #1f5c3f;
+  --botao-texto: #ffffff;
+  color-scheme: light;
+}
+
+[data-tema="escuro"] {
+  --fundo: #121a15;
+  --superficie: #1b2620;
+  --texto: #e6eee4;
+  --texto-suave: #a9bcae;
+  --verde: #86d1a3;
+  --verde-claro: #223a2c;
+  --sol: #f0be4d;
+  --borda: #34473b;
+  --foco: #8fc1ff;
+  --botao-fundo: #86d1a3;
+  --botao-texto: #0f1a14;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  transition: background 0.2s, color 0.2s;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+  margin: 0 0 1rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  margin: 0 0 0.4rem;
+}
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.pular {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.6rem 1rem;
+  background: var(--botao-fundo);
+  color: var(--botao-texto);
+  border-radius: 0.5rem;
+  z-index: 10;
+}
+
+.pular:focus {
+  top: 1rem;
+}
+
+/* ---------- Cabeçalho e rodapé ---------- */
+header,
+footer {
+  --lateral: max(1.25rem, calc((100% - 68rem) / 2));
+  padding-inline: var(--lateral);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--borda);
+  background: var(--fundo);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.logo {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--verde);
+}
+
+nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+nav a {
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.5rem;
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover {
+  background: var(--verde-claro);
+}
+
+#btn-tema {
+  margin-left: auto;
+}
+
+footer {
+  margin-top: 4rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--borda);
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+footer p {
+  margin: 0.15rem 0;
+}
+
+/* ---------- Conteúdo ---------- */
+main {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+main section {
+  margin-top: 3.5rem;
+  scroll-margin-top: 5rem;
+}
+
+.intro {
+  margin-top: 3rem;
+}
+
+.intro h2 {
+  font-size: clamp(2.1rem, 6vw, 3.6rem);
+  max-width: 17ch;
+  letter-spacing: -0.02em;
+}
+
+.intro p {
+  max-width: 60ch;
+  color: var(--texto-suave);
+  font-size: 1.15rem;
+}
+
+/* ---------- Botões ---------- */
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--verde);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--verde);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+button:hover {
+  background: var(--verde-claro);
+}
+
+.aba.ativa,
+.enviar,
+#btn-tema[aria-pressed="true"] {
+  background: var(--botao-fundo);
+  border-color: var(--botao-fundo);
+  color: var(--botao-texto);
+}
+
+.aba.ativa:hover,
+.enviar:hover,
+#btn-tema[aria-pressed="true"]:hover {
+  filter: brightness(1.1);
+}
+
+/* ---------- Carrossel ---------- */
+.carrossel {
+  max-width: 44rem;
+}
+
+.slide {
+  display: none;
+  margin: 0;
+}
+
+.slide.ativo {
+  display: block;
+  animation: aparecer 0.35s ease;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.slide img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 1.25rem;
+  border: 1px solid var(--borda);
+}
+
+.slide figcaption {
+  padding: 0.75rem 0.25rem 0;
+  color: var(--texto-suave);
+}
+
+.controles {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* ---------- Busca e filtros ---------- */
+label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+#plantas > label {
+  margin-top: 0;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1.5px solid var(--borda);
+  border-radius: 0.5rem;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--foco);
+}
+
+#busca {
+  max-width: 24rem;
+}
+
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0.5rem;
+}
+
+#aviso {
+  min-height: 1.6em;
+  margin-bottom: 1rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- Cartões ---------- */
+.lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+}
+
+.cartao[hidden] {
+  display: none;
+}
+
+/* A cor da borda indica a luz que a planta precisa */
+.cartao[data-luz="sol"] {
+  border-left: 6px solid var(--sol);
+}
+
+.cartao[data-luz="sombra"] {
+  border-left: 6px solid var(--verde);
+}
+
+.info {
+  margin: auto 0 0;
+  padding-top: 0.75rem;
+  font-weight: 600;
+  color: var(--verde);
+}
+
+.cartao.explicativo {
+  background: var(--verde-claro);
+  border-color: transparent;
+}
+
+/* ---------- Formulário ---------- */
+#form-contato {
+  max-width: 36rem;
+}
+
+.enviar {
+  margin-top: 1.25rem;
+}
+
+#resposta {
+  min-height: 1.6em;
+  margin-top: 0.75rem;
+  font-weight: 600;
+  color: var(--verde);
+}
+
+/* ---------- Telas pequenas e movimento reduzido ---------- */
+@media (max-width: 36rem) {
+  header {
+    position: static;
+  }
+
+  #btn-tema {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

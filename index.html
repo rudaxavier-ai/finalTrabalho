@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-tema="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verde em Casa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="pular" href="#principal">Pular para o conteúdo</a>
+
+  <header>
+    <h1 class="logo">Verde em Casa</h1>
+    <nav aria-label="Menu principal">
+      <a href="#plantas">Plantas</a>
+      <a href="#dicas">Dicas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button id="btn-tema" type="button" aria-pressed="false">Modo escuro</button>
+  </header>
+
+  <main id="principal">
+    <section class="intro">
+      <h2>Plantas em apartamento também dão certo</h2>
+      <p>Este site é para quem quer ter plantas em casa mas nunca soube por onde começar. Aqui você encontra espécies fáceis de cuidar e dicas simples de rega, luz e adubo.</p>
+    </section>
+
+    <section class="carrossel" aria-label="Galeria de plantas">
+      <figure class="slide ativo">
+        <img src="71NUIsHHcML._AC_SL1500_.jpg" alt="Vaso marrom com folhas verdes grandes sobre fundo verde claro">
+        <figcaption>Folhas grandes pedem um lugar com luz indireta.</figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="71NUIsHHcML._AC_SL1500_.jpg" alt="Cacto verde em um vaso laranja sobre fundo amarelo">
+        <figcaption>Cactos aguentam bastante sol e pouca água.</figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="71NUIsHHcML._AC_SL1500_.jpg" alt="Três mudas pequenas em vasos de barro sobre fundo azul claro">
+        <figcaption>Mudas pequenas precisam de rega mais frequente.</figcaption>
+      </figure>
+      <div class="controles">
+        <button id="anterior" type="button">Anterior</button>
+        <button id="proximo" type="button">Próxima</button>
+      </div>
+    </section>
+
+    <section id="plantas">
+      <h2>Escolha sua planta</h2>
+
+      <label for="busca">Buscar planta pelo nome</label>
+      <input type="search" id="busca" placeholder="Ex.: cacto">
+
+      <div class="abas" role="group" aria-label="Filtrar por luz">
+        <button type="button" class="aba ativa" data-cat="todas">Todas</button>
+        <button type="button" class="aba" data-cat="sol">Sol</button>
+        <button type="button" class="aba" data-cat="sombra">Sombra</button>
+      </div>
+      <p id="aviso" role="status"></p>
+
+      <div class="lista">
+        <article class="cartao" data-luz="sol">
+          <h3>Suculenta</h3>
+          <p>Guarda água nas folhas. Regue só quando a terra estiver bem seca.</p>
+          <p class="info">Rega: 1 vez por semana</p>
+        </article>
+        <article class="cartao" data-luz="sol">
+          <h3>Cacto</h3>
+          <p>Gosta de sol direto e aguenta bem o calor do Distrito Federal.</p>
+          <p class="info">Rega: a cada 15 dias</p>
+        </article>
+        <article class="cartao" data-luz="sol">
+          <h3>Manjericão</h3>
+          <p>Dá para usar na cozinha. Precisa de terra úmida e sol da manhã.</p>
+          <p class="info">Rega: 3 vezes por semana</p>
+        </article>
+        <article class="cartao" data-luz="sombra">
+          <h3>Espada-de-são-jorge</h3>
+          <p>Muito resistente. Cresce bem em lugares com pouca luz.</p>
+          <p class="info">Rega: a cada 10 dias</p>
+        </article>
+        <article class="cartao" data-luz="sombra">
+          <h3>Zamioculca</h3>
+          <p>Boa para quem esquece de regar, porque tolera seca.</p>
+          <p class="info">Rega: a cada 15 dias</p>
+        </article>
+        <article class="cartao" data-luz="sombra">
+          <h3>Samambaia</h3>
+          <p>Gosta de lugar fresco e de terra sempre úmida.</p>
+          <p class="info">Rega: 3 vezes por semana</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="dicas">
+      <h2>Dicas de cuidado</h2>
+      <div class="lista">
+        <article class="cartao explicativo">
+          <h3>Rega</h3>
+          <p>O erro mais comum é regar demais. Antes de regar, encoste o dedo na terra: se estiver úmida, espere mais um dia.</p>
+        </article>
+        <article class="cartao explicativo">
+          <h3>Luz</h3>
+          <p>Plantas de sol precisam de pelo menos 4 horas de luz direta por dia. As de sombra ficam melhor perto de janelas, mas sem sol forte.</p>
+        </article>
+        <article class="cartao explicativo">
+          <h3>Adubo</h3>
+          <p>Use adubo orgânico uma vez por mês. Borra de café seca e casca de ovo moída ajudam, em pouca quantidade.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contato">
+      <h2>Fale com a gente</h2>
+      <form id="form-contato">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" required>
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="assunto">Assunto</label>
+        <select id="assunto" name="assunto">
+          <option>Dúvida sobre uma planta</option>
+          <option>Sugestão para o site</option>
+          <option>Outro</option>
+        </select>
+
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+
+        <button type="submit" class="enviar">Enviar mensagem</button>
+        <p id="resposta" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Verde em Casa - projeto final de Desenvolvimento Web</p>
+    <p>Feito por [seu nome] - RA [seu RA]</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
