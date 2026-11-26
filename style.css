@@ -314,6 +314,13 @@ textarea:focus-visible {
   background: var(--superficie);
   border: 1px solid var(--borda);
   border-radius: 0.75rem;
+  transition: transform 0.2s, box-shadow 0.2s; /* NOVO: movimento suave */
+}
+
+/* NOVO: o cartão sobe e ganha sombra quando o mouse passa por cima */
+.cartao:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
 }
 
 .cartao[hidden] {
